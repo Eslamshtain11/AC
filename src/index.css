@@ -1,0 +1,114 @@
+:root{
+  --brand-navy:#0A192F;
+  --brand-blue:#112240;
+  --brand-gold:#D4AF37;
+  --brand-light:#E6F1FF;
+  --brand-secondary:#8892B0;
+  /* Default font family used throughout the application.  This value is
+     overridden at runtime based on the user's selected preference. */
+  --font-family:'Cairo', sans-serif;
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  background:var(--brand-navy);
+  color:var(--brand-light);
+  /* Use the CSS variable for the font family, allowing it to be changed
+     dynamically via user preferences. */
+  font-family:var(--font-family);
+}
+button{cursor:pointer}
+input,select,button{font:inherit}
+
+/*
+ * Global input styling. Input elements throughout the app share a
+ * consistent look with our dark palette and subtle gold accents. This
+ * overrides the default tailwind-like classes used previously for
+ * individual inputs, simplifying markup and ensuring uniformity.
+ */
+input {
+  width: 100%;
+  background: var(--brand-blue);
+  border: 1px solid var(--brand-secondary);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  color: var(--brand-light);
+}
+
+input::placeholder {
+  color: var(--brand-secondary);
+}
+
+/*
+ * Primary button component. Use this class on buttons that perform
+ * primary actions such as login, sign up and save. The button uses
+ * our gold colour with dark text to maximise contrast. Hover and
+ * disabled states adjust the colour and opacity accordingly.
+ */
+.btn-primary {
+  display: block;
+  width: 100%;
+  background: var(--brand-gold);
+  color: var(--brand-navy);
+  font-weight: 700;
+  padding: 0.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  transition: background-color .2s ease, transform .2s ease;
+}
+
+.btn-primary:hover {
+  background: #E5C45B;
+  transform: translateY(-2px);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/*
+ * Enhance the interactive feel of form controls. The default inputs and
+ * buttons felt a bit flat and unresponsive, so add subtle transitions
+ * and focus states. These styles provide visual feedback when users
+ * hover over or focus an element without dramatically changing the
+ * palette. Buttons gently rise on hover and inputs highlight their
+ * border on focus with our brand gold colour.
+ */
+button {
+  transition: background-color .2s ease, transform .2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--brand-gold);
+  box-shadow: 0 0 0 2px rgba(212,175,55,.3);
+}
+
+/* simple utility classes matching your old palette */
+.bg-brand-navy{background:var(--brand-navy)}
+.bg-brand-blue{background:var(--brand-blue)}
+.text-brand-gold{color:var(--brand-gold)}
+.text-brand-light{color:var(--brand-light)}
+.text-brand-secondary{color:var(--brand-secondary)}
+.border{border:1px solid rgba(255,255,255,.1)}
+.rounded-xl{border-radius:1rem}
+.shadow-lg{box-shadow:0 10px 20px rgba(0,0,0,.35)}
+.p-6{padding:1.5rem}.p-4{padding:1rem}.p-3{padding:.75rem}
+.mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mb-2{margin-bottom:.5rem}.mb-6{margin-bottom:1.5rem}
+.grid{display:grid}.gap-6{gap:1.5rem}
+.w-full{width:100%}
+.flex{display:flex}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}
+.h-96{height:24rem}
+.w-64{width:16rem}
+.text-right{text-align:right}
+.font-bold{font-weight:700}.font-black{font-weight:900}
+.text-xl{font-size:1.25rem}.text-2xl{font-size:1.5rem}.text-3xl{font-size:1.875rem}.text-4xl{font-size:2.25rem}
+.uppercase{text-transform:uppercase}
+.tracking-wider{letter-spacing:.05em}
+.whitespace-nowrap{white-space:nowrap}
